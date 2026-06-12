@@ -61,9 +61,9 @@ public class ProductController {
         if (products.isEmpty()) {
             System.out.println("暂无商品");
         } else {
-            System.out.println("商品列表：");
+            showTitle();
             for (Product product : products) {
-                System.out.println(product);
+                showProduct(product);
             }
         }
     }
@@ -74,7 +74,7 @@ public class ProductController {
     public void findProductById() {
         System.out.println("请输入商品编号：");
         int id = scanner.nextInt();
-        
+
         Product product = productService.getProductById(id);
         if (product != null) {
             System.out.println("商品信息：" + product);
@@ -82,4 +82,14 @@ public class ProductController {
             System.out.println("未找到编号为 " + id + " 的商品");
         }
     }
+
+    public void showTitle() {
+        System.out.println("编号\t名称\t价格\t颜色\t尺码\t库存");
+    }
+
+    public void showProduct(Product product) {
+        System.out.println(product.getId() + "\t" + product.getName() + "\t" + product.getPrice() + "\t" + product.getColor() + "\t" + product.getSize() + "\t" + product.getStock());
+    }
+
+
 }
