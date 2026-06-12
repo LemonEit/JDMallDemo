@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.demo.mapper.Cart_itemMapper">
+    <insert id="addCart_item" parameterType="com.demo.domain.Cart_item">
+        INSERT INTO cart_item (id, name, price, amount, subtotal) VALUES (#{id}, #{name}, #{price}, #{amount}, #{subtotal})
+    </insert>
+
+
+    <select id="selectByProductId" resultType="com.demo.domain.Cart_item">
+        SELECT * FROM cart_item WHERE id = #{id}
+    </select>
+
+    <update id="updateCart_item" parameterType="com.demo.domain.Cart_item">
+        UPDATE cart_item SET amount = #{amount}, subtotal = #{subtotal} WHERE id = #{id}
+    </update>
+
+    <select id="selectAll" resultType="com.demo.domain.Cart_item">
+        SELECT * FROM cart_item
+    </select>
+
+</mapper>
