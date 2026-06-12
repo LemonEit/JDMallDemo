@@ -6,7 +6,8 @@
 <mapper namespace="com.demo.mapper.ProductMapper">
     <!-- 查询所有商品 -->
     <select id="selectAll" resultType="com.demo.domain.Product" parameterType="com.demo.domain.Product">
-        select * from product
+        select *
+        from product
     </select>
 
     <!-- 根据id查询商品 -->
@@ -15,7 +16,8 @@
     </select>
 
     <!-- 添加商品 -->
-    <insert id="addProduct" parameterType="com.demo.domain.Product" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+    <insert id="addProduct" parameterType="com.demo.domain.Product" useGeneratedKeys="true" keyProperty="id"
+            keyColumn="id">
         insert into product (name, price, color, size, stock) values (#{name}, #{price}, #{color}, #{size}, #{stock})
     </insert>
 </mapper>
