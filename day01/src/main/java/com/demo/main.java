@@ -27,19 +27,35 @@ public class main {
             int choice = scr.nextInt();
             switch (choice) {
                 case 1:
-                    productController.addProduct();
+                    System.out.println("请输入商品名称：");
+                    String name = scr.next();
+                    System.out.println("请输入商品价格：");
+                    double price = scr.nextDouble();
+                    System.out.println("请输入商品颜色：");
+                    String color = scr.next();
+                    System.out.println("请输入商品尺码：");
+                    String size = scr.next();
+                    System.out.println("请输入商品库存：");
+                    int stock = scr.nextInt();
+                    productController.addProduct(name, price, color, size, stock);
                     break;
                 case 2:
                     productController.showAllProducts();
                     break;
                 case 3:
-                    productController.findProductById();
+                    System.out.println("请输入商品编号：");
+                    int id = scr.nextInt();
+                    productController.findProductById(id);
                     break;
                 case 4:
-                    cartController.addToCart();
+                    System.out.println("请输入商品编号：");
+                    int productId = scr.nextInt();
+                    System.out.println("请输入商品数量：");
+                    int quantity = scr.nextInt();
+                    cartController.addToCart(productId, quantity);
                     break;
                 case 5:
-                    cartController.showCart();
+                    cartController.showCarts();
                     break;
                 case 6:
                     System.exit(0);
@@ -54,7 +70,6 @@ public class main {
      * 显示主菜单
      */
     static void shouMenu() {
-        System.out.println("");
         System.out.println("*****欢迎进入京东商城*****");
         System.out.println("\t1.添加商品");
         System.out.println("\t2.查看所有商品");

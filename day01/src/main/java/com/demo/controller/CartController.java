@@ -14,43 +14,48 @@ import java.util.Scanner;
 public class CartController {
     
     private CartService cartService;
-    private Scanner scanner;
+
     
     public CartController() {
         this.cartService = new CartServiceImpl();
-        this.scanner = new Scanner(System.in);
+
     }
-    
+
     /**
      * 添加商品到购物车
      */
-    public void addToCart() {
-        System.out.println("请输入商品编号：");
-        int productId = scanner.nextInt();
-        System.out.println("请输入商品数量：");
-        int quantity = scanner.nextInt();
-        
-        boolean success = cartService.addToCart(productId, quantity);
-        if (success) {
+    public void addToCart(int productId, int quantity) {
+        boolean flag = cartService.addToCart(productId, quantity);
+        if (flag) {
             System.out.println("添加成功！");
         } else {
             System.out.println("添加失败，商品不存在");
         }
     }
-    
+
     /**
      * 显示购物车内容
      */
-    public void showCart() {
+    public void showCarts() {
         List<Cart_item> cartItems = cartService.getCartItems();
-        
+
         if (cartItems.isEmpty()) {
             System.out.println("购物车为空");
         } else {
             System.out.println("购物车商品列表：");
+            System.out.println("编号\t名称\t价格\t数量\t小计");
             for (Cart_item item : cartItems) {
-                System.out.println(item);
+                showCart(item);
             }
         }
     }
+
+    public void showTitle() {
+        System.out.println("编号\t名称\t价格\t数量\t小计");
+    }
+
+    public void showCart(Cart_item item) {
+        System.out.println(item.getId() + "\t" + item.getName() + "\t" + item.getPrice() + "\t" + item.getAmount() + "\t" + item.getSubtotal());
+    }
+
 }
