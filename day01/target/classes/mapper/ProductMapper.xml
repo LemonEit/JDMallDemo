@@ -6,7 +6,14 @@
 <mapper namespace="com.demo.mapper.ProductMapper">
     <!--Sql片段-->
 
-    <sql id="all">id, name, price, color, size, stock</sql>
+    <sql id="all">
+        id,
+        name,
+        price,
+        color,
+        size,
+        stock
+    </sql>
 
 
     <!-- 查询所有商品 -->
@@ -17,8 +24,9 @@
 
     <!-- 根据id查询商品 -->
     <select id="selectById" resultType="com.demo.domain.Product">
-        select <include refid="all">
-    </include>
+        select
+        <include refid="all">
+        </include>
         from product where id = #{id}
     </select>
 
