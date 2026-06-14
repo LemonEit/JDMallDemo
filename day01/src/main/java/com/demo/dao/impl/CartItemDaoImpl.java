@@ -13,29 +13,51 @@ import java.util.List;
  */
 public class CartItemDaoImpl implements CartItemDao {
     
-    private SqlSession sqlSession;
-    
-    public CartItemDaoImpl() {
-        this.sqlSession = SqlSessionUtil.getSqlSession();
-    }
-    
     @Override
     public void addCart_item(Cart_item cart_item) {
-        sqlSession.insert("com.demo.mapper.Cart_itemMapper.addCart_item", cart_item);
+        SqlSession sqlSession = SqlSessionUtil.getSqlSession();
+        try {
+            sqlSession.insert("com.demo.mapper.Cart_itemMapper.addCart_item", cart_item);
+            sqlSession.commit();
+        } catch (Exception e) {
+            sqlSession.rollback();
+            throw e;
+        } finally {
+            sqlSession.close();
+        }
     }
     
     @Override
     public Cart_item selectByProductId(int product_id) {
-        return sqlSession.selectOne("com.demo.mapper.Cart_itemMapper.selectByProductId", product_id);
+        SqlSession sqlSession = SqlSessionUtil.getSqlSession();
+        try {
+            return sqlSession.selectOne("com.demo.mapper.Cart_itemMapper.selectByProductId", product_id);
+        } finally {
+            sqlSession.close();
+        }
     }
     
     @Override
     public void updateCart_item(Cart_item cart_item) {
-        sqlSession.update("com.demo.mapper.Cart_itemMapper.updateCart_item", cart_item);
+        SqlSession sqlSession = SqlSessionUtil.getSqlSession();
+        try {
+            sqlSession.update("com.demo.mapper.Cart_itemMapper.updateCart_item", cart_item);
+            sqlSession.commit();
+        } catch (Exception e) {
+            sqlSession.rollback();
+            throw e;
+        } finally {
+            sqlSession.close();
+        }
     }
     
     @Override
     public List<Cart_item> selectAll() {
-        return sqlSession.selectList("com.demo.mapper.Cart_itemMapper.selectAll");
+        SqlSession sqlSession = SqlSessionUtil.getSqlSession();
+        try {
+            return sqlSession.selectList("com.demo.mapper.Cart_itemMapper.selectAll");
+        } finally {
+            sqlSession.close();
+        }
     }
 }

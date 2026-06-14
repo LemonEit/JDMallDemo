@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>添加商品 - 京东商城</title>
+    <!-- Element UI CSS -->
+    <link href="https://unpkg.com/element-ui/lib/theme-chalk/index.css" rel="stylesheet">
+</head>
+<body>
+<div id="app">
+    <div class="header">
+        <h1>添加商品</h1>
+        <div>
+            <el-button @click="goTo('product/list.html')">返回列表</el-button>
+            <el-button @click="goTo('index.html')">首页</el-button>
+        </div>
+    </div>
+
+    <div class="container">
+        <el-card>
+            <div slot="header">
+                <span style="font-size: 18px; font-weight: bold;">添加新商品</span>
+            </div>
+
+            <el-form :model="form" :rules="rules" label-width="100px" ref="productForm">
+                <el-form-item label="商品名称" prop="name">
+                    <el-input placeholder="请输入商品名称" v-model="form.name"></el-input>
+                </el-form-item>
+
+                <el-form-item label="商品价格" prop="price">
+                    <el-input-number
+                            :min="0"
+                            :precision="2"
+                            :step="0.01"
+                            style="width: 100%"
+                            v-model="form.price">
+                    </el-input-number>
+                </el-form-item>
+
+                <el-form-item label="颜色" prop="color">
+                    <el-input placeholder="请输入颜色" v-model="form.color"></el-input>
+                </el-form-item>
+
+                <el-form-item label="尺码" prop="size">
+                    <el-input placeholder="请输入尺码" v-model="form.size"></el-input>
+                </el-form-item>
+
+                <el-form-item label="库存" prop="stock">
+                    <el-input-number
+                            :min="0"
+                            :step="1"
+                            style="width: 100%"
+                            v-model="form.stock">
+                    </el-input-number>
+                </el-form-item>
+
+                <el-form-item>
+                    <el-button :loading="submitting" @click="submitForm" type="primary">
+                        <i class="el-icon-check"></i> 提交
+                    </el-button>
+                    <el-button @click="resetForm">重置</el-button>
+                    <el-button @click="goTo('product/list.html')">取消</el-button>
+                </el-form-item>
+            </el-form>
+        </el-card>
+    </div>
+</div>
+
+<!-- Vue 2 -->
+<script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.js"></script>
+<!-- Element UI -->
+<script src="https://unpkg.com/element-ui/lib/index.js"></script>
+
+<script>
+    new Vue({
+        el: '#app',
+        data() {
+            return {
+                form: {
+                    name: '',
+                    price: 0,
+                    color: '',
+                    size: '',
+                    stock: 0
+                },
+                rules: {
+                    name: [
+                        {required: true, message: '请输入商品名称', trigger: 'blur'}
+                    ],
+                    price: [
+                        {required: true, message: '请输入商品价格', trigger: 'blur'}
+                    ],
+                    color: [
+                        {required: true, message: '请输入颜色', trigger: 'blur'}
+                    ],
+                    size: [
+                        {required: true, message: '请输入尺码', trigger: 'blur'}
+                    ],
+                    stock: [
+                        {required: true, message: '请输入库存', trigger: 'blur'}
+                    ]
+                },
+                submitting: false
+            }
+        },
+        methods: {
+            // 动态获取上下文路径
+            getContextPath() {
+                return window.location.pathname.substring(0, window.location.pathname.indexOf('/product/'));
+            },
+
+            // 提交表单
+            submitForm() {
+                this.$refs.productForm.validate(async (valid) => {
+                    if (valid) {
+                        this.submitting = true;
+                        try {
+                            const response = await fetch(this.getContextPath() + '/api/product/add', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/x-www-form-urlencoded',
+                                },
+                                body: new URLSearchParams(this.form)
+                            });
+                            const data = await response.json();
+                            if (data.code === 200) {
+                                this.$message.success('添加成功！');
+                                setTimeout(() => {
+                                    window.location.href = this.getContextPath() + '/product/list.html';
+                                }, 1500);
+                            } else {
+                                this.$message.error(data.message || '添加失败');
+                            }
+                        } catch (error) {
+                            this.$message.error('添加失败: ' + error.message);
+                        } finally {
+                            this.submitting = false;
+                        }
+                    }
+                });
+            },
+
+            // 重置表单
+            resetForm() {
+                this.$refs.productForm.resetFields();
+            },
+
+            // 页面跳转
+            goTo(url) {
+                window.location.href = this.getContextPath() + '/' + url;
+            }
+        }
+    });
+</script>
+</body>
+</html>

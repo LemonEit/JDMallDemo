@@ -13,24 +13,38 @@ import java.util.List;
  */
 public class ProductDaoImpl implements ProductDao {
     
-    private SqlSession sqlSession;
-    
-    public ProductDaoImpl() {
-        this.sqlSession = SqlSessionUtil.getSqlSession();
-    }
-    
     @Override
     public List<Product> selectAll() {
-        return sqlSession.selectList("com.demo.mapper.ProductMapper.selectAll");
+        SqlSession sqlSession = SqlSessionUtil.getSqlSession();
+        try {
+            return sqlSession.selectList("com.demo.mapper.ProductMapper.selectAll");
+        } finally {
+            sqlSession.close();
+        }
     }
     
     @Override
     public Product selectById(int id) {
-        return sqlSession.selectOne("com.demo.mapper.ProductMapper.selectById", id);
+        SqlSession sqlSession = SqlSessionUtil.getSqlSession();
+        try {
+            return sqlSession.selectOne("com.demo.mapper.ProductMapper.selectById", id);
+        } finally {
+            sqlSession.close();
+        }
     }
     
     @Override
     public int addProduct(Product product) {
-        return sqlSession.insert("com.demo.mapper.ProductMapper.addProduct", product);
+        SqlSession sqlSession = SqlSessionUtil.getSqlSession();
+        try {
+            int result = sqlSession.insert("com.demo.mapper.ProductMapper.addProduct", product);
+            sqlSession.commit();
+            return result;
+        } catch (Exception e) {
+            sqlSession.rollback();
+            throw e;
+        } finally {
+            sqlSession.close();
+        }
     }
 }

@@ -1,20 +1,28 @@
 # MyBatis 京东商城项目
 
-基于 MyBatis 框架开发的京东商城控制台应用程序，采用三层架构设计，实现了商品管理和购物车功能。
+基于 MyBatis 框架开发的京东商城 Web 应用程序，采用三层架构设计，实现了商品管理和购物车功能。
 
 ## 项目概述
 
-这是一个使用 MyBatis 持久层框架开发的 Java 控制台应用，模拟京东商城的购物流程。项目采用标准的三层架构（Controller-Service-DAO），实现了商品的增删改查和购物车管理功能。
+这是一个使用 MyBatis 持久层框架开发的 Java Web 应用，模拟京东商城的购物流程。项目采用标准的三层架构（Servlet-Service-DAO），前端使用 Vue 2 + Element UI 实现现代化的用户界面，后端通过 Servlet 提供 RESTful API 接口。
 
 ## 技术栈
 
+### 后端
 - **Java**: JDK 17
+- **Web容器**: Apache Tomcat 9.0
+- **Servlet API**: 4.0.1
 - **持久层框架**: MyBatis 3.5.2
 - **数据库**: MySQL 8.0
-- **构建工具**: Maven
 - **连接池**: HikariCP 4.0.3
+- **JSON处理**: Jackson 2.15.2
 - **日志**: Log4j 1.2.17
 - **其他**: Lombok, PageHelper
+
+### 前端
+- **Vue.js**: 2.7.16 (CDN引入)
+- **Element UI**: 组件库 (CDN引入)
+- **Fetch API**: AJAX请求
 
 ## 项目结构
 
@@ -23,53 +31,76 @@ day01/
 ├── src/
 │   ├── main/
 │   │   ├── java/com/demo/
-│   │   │   ├── controller/          # 表现层（Controller层）
-│   │   │   │   ├── ProductController.java    # 商品控制器
-│   │   │   │   └── CartController.java       # 购物车控制器
+│   │   │   ├── servlet/             # Web层（Servlet控制器）
+│   │   │   │   ├── ProductServlet.java      # 商品API接口
+│   │   │   │   └── CartServlet.java         # 购物车API接口
+│   │   │   ├── controller/          # 原控制台控制器（保留）
+│   │   │   │   ├── ProductController.java
+│   │   │   │   └── CartController.java
 │   │   │   ├── service/             # 业务逻辑层（Service层）
 │   │   │   │   ├── ProductService.java       # 商品服务接口
 │   │   │   │   ├── CartService.java          # 购物车服务接口
 │   │   │   │   └── impl/
-│   │   │   │       ├── ProductServiceImpl.java  # 商品服务实现
-│   │   │   │       └── CartServiceImpl.java     # 购物车服务实现
+│   │   │   │       ├── ProductServiceImpl.java
+│   │   │   │       └── CartServiceImpl.java
 │   │   │   ├── dao/                 # 数据访问层（DAO层）
-│   │   │   │   ├── ProductDao.java           # 商品DAO接口
-│   │   │   │   ├── CartItemDao.java          # 购物车DAO接口
+│   │   │   │   ├── ProductDao.java
+│   │   │   │   ├── CartItemDao.java
 │   │   │   │   └── impl/
-│   │   │   │       ├── ProductDaoImpl.java   # 商品DAO实现
-│   │   │   │       └── CartItemDaoImpl.java  # 购物车DAO实现
+│   │   │   │       ├── ProductDaoImpl.java
+│   │   │   │       └── CartItemDaoImpl.java
 │   │   │   ├── domain/              # 实体类
-│   │   │   │   ├── Product.java              # 商品实体
-│   │   │   │   └── Cart_item.java            # 购物车商品实体
+│   │   │   │   ├── Product.java
+│   │   │   │   └── Cart_item.java
 │   │   │   ├── mapper/              # MyBatis映射接口
-│   │   │   │   ├── ProductMapper.java        # 商品映射接口
-│   │   │   │   └── Cart_itemMapper.java      # 购物车映射接口
-│   │   │   ├── utils/               # 工具类
-│   │   │   │   └── SqlSessionUtil.java       # SqlSession工具类
-│   │   │   └── main.java            # 主程序入口
-│   │   └── resources/
-│   │       ├── mapper/              # MyBatis映射文件
-│   │       │   ├── ProductMapper.xml         # 商品SQL映射
-│   │       │   └── Cart_itemMapper.xml       # 购物车SQL映射
-│   │       ├── mybatis.xml          # MyBatis配置文件
-│   │       ├── db.properties        # 数据库配置
-│   │       └── log4j.properties     # 日志配置
-│   └── test/                        # 测试代码
-├── pom.xml                          # Maven配置文件
-└── README.md                        # 项目说明文档
+│   │   │   │   ├── ProductMapper.java
+│   │   │   │   └── Cart_itemMapper.java
+│   │   │   └── utils/
+│   │   │       └── SqlSessionUtil.java
+│   │   ├── resources/
+│   │   │   ├── mapper/
+│   │   │   │   ├── ProductMapper.xml
+│   │   │   │   └── Cart_itemMapper.xml
+│   │   │   ├── mybatis.xml
+│   │   │   ├── db.properties
+│   │   │   └── log4j.properties
+│   │   └── webapp/                  # Web资源目录
+│   │       ├── index.html           # 首页
+│   │       ├── product/             # 商品页面
+│   │       │   ├── list.html        # 商品列表
+│   │       │   ├── detail.html      # 商品详情
+│   │       │   └── add.html         # 添加商品
+│   │       ├── cart/                # 购物车页面
+│   │       │   └── list.html        # 购物车列表
+│   │       └── WEB-INF/
+│   │           └── web.xml          # Web配置文件
+│   └── test/
+├── pom.xml
+└── README.md
 ```
 
 ## 功能特性
 
 ### 1. 商品管理
-- **添加商品**: 输入商品名称、价格、颜色、尺码、库存信息
-- **查看所有商品**: 显示商品列表
-- **根据编号查找商品**: 按商品ID查询商品详情
+- **商品列表**: 分页显示所有商品
+- **商品详情**: 查看商品详细信息
+- **添加商品**: 通过表单添加新商品
+- **加入购物车**: 选择数量添加到购物车
 
 ### 2. 购物车管理
-- **添加商品到购物车**: 选择商品和数量，自动计算小计
-- **查看购物车**: 显示购物车中所有商品及总计
+- **查看购物车**: 显示购物车中所有商品
+- **自动计算**: 自动计算小计和总计
 - **智能合并**: 相同商品自动合并数量
+
+### 3. API接口
+
+| 方法 | URL | 功能 |
+|------|-----|------|
+| GET | `/api/product/list` | 获取商品列表 |
+| GET | `/api/product/detail?id={id}` | 获取商品详情 |
+| POST | `/api/product/add` | 添加商品 |
+| GET | `/api/cart/list` | 获取购物车列表 |
+| POST | `/api/cart/add` | 添加到购物车 |
 
 ## 数据库设计
 
@@ -96,7 +127,9 @@ day01/
 
 - JDK 17 或更高版本
 - MySQL 8.0 数据库
+- Apache Tomcat 9.0 或更高版本
 - Maven 3.6 或更高版本
+- IntelliJ IDEA（推荐）
 
 ## 安装和运行
 
@@ -142,51 +175,53 @@ jdbc.username=your_username
 jdbc.password=your_password
 ```
 
-### 3. 编译项目
+### 3. 配置 Tomcat
 
+在 IntelliJ IDEA 中：
+1. Run → Edit Configurations
+2. 点击 + 号 → Tomcat Server → Local
+3. 配置 Tomcat 安装目录
+4. 在 Deployment 选项卡添加 `day01:war exploded`
+5. 设置 Application context 为 `/day01`
+
+### 4. 编译并运行
+
+**方式一：IDEA 运行**
+- 点击运行按钮启动 Tomcat
+
+**方式二：Maven 命令行**
 ```bash
-mvn clean compile
+mvn clean package
+# 将 target/day01.war 部署到 Tomcat 的 webapps 目录
 ```
-
-### 4. 运行程序
-
-```bash
-mvn exec:java -Dexec.mainClass="com.demo.main"
-```
-
-或者使用IDE直接运行 `com.demo.main` 类。
 
 ## 使用说明
 
-程序启动后，显示主菜单：
+启动 Tomcat 后，访问以下地址：
 
-```
-*****欢迎进入京东商城*****
-	1.添加商品
-	2.查看所有商品
-	3.查找指定编号商品
-	4.添加商品到购物车
-	5.查看购物车
-	6.退出
-***************************
-请选择菜单：
-```
+### 访问地址
 
-输入对应的数字选择功能：
+| 页面 | URL |
+|------|-----|
+| 首页 | `http://localhost:8080/day01/` |
+| 商品列表 | `http://localhost:8080/day01/product/list.html` |
+| 商品详情 | `http://localhost:8080/day01/product/detail.html?id=1` |
+| 添加商品 | `http://localhost:8080/day01/product/add.html` |
+| 购物车 | `http://localhost:8080/day01/cart/list.html` |
 
-1. **添加商品**: 按提示输入商品信息
-2. **查看所有商品**: 显示所有商品列表
-3. **查找指定编号商品**: 输入商品编号查询
-4. **添加商品到购物车**: 输入商品编号和数量
-5. **查看购物车**: 显示购物车内容
-6. **退出**: 退出程序
+### 操作流程
+
+1. 访问首页，点击「商品管理」或「购物车」
+2. 在商品列表页面浏览商品，可点击「详情」查看详情
+3. 选择数量后点击「加入购物车」
+4. 点击「查看购物车」查看已添加的商品
 
 ## 三层架构说明
 
-### Controller层（表现层）
-- 负责接收用户输入
+### Servlet层（Web层）
+- 接收HTTP请求
 - 调用Service层处理业务逻辑
-- 显示处理结果
+- 返回JSON格式响应
 
 ### Service层（业务逻辑层）
 - 实现核心业务逻辑
@@ -197,6 +232,7 @@ mvn exec:java -Dexec.mainClass="com.demo.main"
 - 封装数据库操作
 - 使用MyBatis进行ORM映射
 - 提供数据持久化服务
+- SqlSession生命周期管理
 
 ## 开发规范
 
@@ -221,9 +257,15 @@ mvn exec:java -Dexec.mainClass="com.demo.main"
 检查 `db.properties` 中的数据库配置是否正确，确保MySQL服务已启动。
 
 ### 2. 编译错误
-确保JDK版本为17或更高，Maven依赖已正确下载。
+确保JDK版本为17或更高，Maven依赖已正确下载。执行 `Reload Maven Project`。
 
-### 3. 运行时异常
+### 3. 端口冲突
+如果8080端口被占用，可在Tomcat配置中修改端口号。
+
+### 4. JSON解析错误
+检查Application context是否正确设置为 `/day01`。
+
+### 5. 运行时异常
 检查数据库表是否已创建，表结构是否与实体类匹配。
 
 ## 扩展功能

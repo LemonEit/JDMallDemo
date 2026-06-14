@@ -2,6 +2,8 @@ package com.demo.mapper;
 
 import com.demo.domain.Cart_item;
 
+import java.util.List;
+
 /**
  * 购物车商品Mapper接口
  * 定义购物车商品的数据库操作方法
@@ -23,9 +25,11 @@ public interface Cart_itemMapper {
     public void updateCart_item(Cart_item cart_item);
 
     /***
-     * 展示购物车
+     * 查询所有购物车商品
+     *
+     * @return 购物车商品列表
      */
-    public Cart_item selectAll();
+    public List<Cart_item> selectAll();
 
 
 }

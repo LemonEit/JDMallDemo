@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>商品详情 - 京东商城</title>
+    <!-- Element UI CSS -->
+    <link href="https://unpkg.com/element-ui/lib/theme-chalk/index.css" rel="stylesheet">
+</head>
+<body>
+<div id="app">
+    <div class="header">
+        <h1>商品详情</h1>
+        <div>
+            <el-button @click="goTo('product/list.html')">返回列表</el-button>
+            <el-button @click="goTo('cart/list.html')">购物车</el-button>
+        </div>
+    </div>
+
+    <div class="container">
+        <el-card v-loading="loading">
+            <div slot="header">
+                <span style="font-size: 20px; font-weight: bold;">{{ product.name }}</span>
+            </div>
+
+            <el-descriptions :column="1" border>
+                <el-descriptions-item label="商品编号">{{ product.id }}</el-descriptions-item>
+                <el-descriptions-item label="商品价格">
+                    <span class="price">¥{{ product.price }}</span>
+                </el-descriptions-item>
+                <el-descriptions-item label="颜色">{{ product.color }}</el-descriptions-item>
+                <el-descriptions-item label="尺码">{{ product.size }}</el-descriptions-item>
+                <el-descriptions-item label="库存">
+                    <el-tag :type="product.stock > 0 ? 'success' : 'danger'">
+                        {{ product.stock }} 件
+                    </el-tag>
+                </el-descriptions-item>
+            </el-descriptions>
+
+            <div class="actions">
+                <el-input-number :max="product.stock || 99" :min="1" v-model="quantity"></el-input-number>
+                <el-button :disabled="product.stock <= 0" @click="addToCart" size="large" type="danger">
+                    <i class="el-icon-shopping-cart-2"></i> 加入购物车
+                </el-button>
+                <el-button @click="goTo('product/list.html')" size="large">返回列表</el-button>
+            </div>
+        </el-card>
+    </div>
+</div>
+
+<!-- Vue 2 -->
+<script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.js"></script>
+<!-- Element UI -->
+<script src="https://unpkg.com/element-ui/lib/index.js"></script>
+
+<script>
+    new Vue({
+        el: '#app',
+        data() {
+            return {
+                product: {},
+                quantity: 1,
+                loading: true
+            }
+        },
+        created() {
+            this.loadProductDetail();
+        },
+        methods: {
+            // 动态获取上下文路径
+            getContextPath() {
+                return window.location.pathname.substring(0, window.location.pathname.indexOf('/product/'));
+            },
+
+            // 获取URL参数
+            getUrlParam(name) {
+                const urlParams = new URLSearchParams(window.location.search);
+                return urlParams.get(name);
+            },
+
+            // 加载商品详情
+            async loadProductDetail() {
+                const id = this.getUrlParam('id');
+                if (!id) {
+                    this.$message.error('缺少商品ID参数');
+                    return;
+                }
+
+                this.loading = true;
+                try {
+                    const response = await fetch(this.getContextPath() + '/api/product/detail?id=' + id);
+                    const data = await response.json();
+                    if (data.code === 200) {
+                        this.product = data.data;
+                    } else {
+                        this.$message.error(data.message || '加载失败');
+                    }
+                } catch (error) {
+                    this.$message.error('加载失败: ' + error.message);
+                } finally {
+                    this.loading = false;
+                }
+            },
+
+            // 添加到购物车
+            async addToCart() {
+                try {
+                    const response = await fetch(this.getContextPath() + '/api/cart/add', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: `productId=${this.product.id}&quantity=${this.quantity}`
+                    });
+                    const data = await response.json();
+                    if (data.code === 200) {
+                        this.$message.success('添加成功！');
+                    } else {
+                        this.$message.error(data.message || '添加失败');
+                    }
+                } catch (error) {
+                    this.$message.error('添加失败: ' + error.message);
+                }
+            },
+
+            // 页面跳转
+            goTo(url) {
+                window.location.href = this.getContextPath() + '/' + url;
+            }
+        }
+    });
+</script>
+</body>
+</html>

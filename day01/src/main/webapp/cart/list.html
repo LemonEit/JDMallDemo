@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>购物车 - 京东商城</title>
+    <!-- Element UI CSS -->
+    <link href="https://unpkg.com/element-ui/lib/theme-chalk/index.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        .header {
+            background-color: #e93854;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 24px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .summary-box {
+            margin-top: 20px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .total-price {
+            font-size: 24px;
+            color: #e93854;
+            font-weight: bold;
+            margin-right: 20px;
+        }
+
+        .header .el-button {
+            color: white !important;
+            border-color: white !important;
+            background: transparent !important;
+        }
+
+        .header .el-button:hover {
+            color: #e93854 !important;
+            background-color: white !important;
+            border-color: white !important;
+        }
+    </style>
+</head>
+<body>
+<div id="app">
+    <div class="header">
+        <h1>我的购物车</h1>
+        <div>
+            <el-button @click="goTo('product/list.html')">继续购物</el-button>
+            <el-button @click="goTo('index.html')">返回首页</el-button>
+        </div>
+    </div>
+
+    <div class="container">
+        <el-card v-loading="loading">
+            <div slot="header">
+                <span style="font-size: 18px; font-weight: bold;">购物车商品</span>
+            </div>
+
+            <div v-if="cartItems.length === 0 && !loading">
+                <el-empty description="购物车是空的">
+                    <el-button @click="goTo('product/list.html')" type="primary">
+                        去购物
+                    </el-button>
+                </el-empty>
+            </div>
+
+            <div v-else>
+                <el-table :data="cartItems" stripe style="width: 100%">
+                    <el-table-column label="商品编号" prop="id" width="120"></el-table-column>
+                    <el-table-column label="商品名称" prop="name" width="200"></el-table-column>
+                    <el-table-column label="单价" prop="price" width="150">
+                        <template slot-scope="scope">
+                            <span style="color: #e93854;">¥{{ scope.row.price }}</span>
+                        </template>
+                    </el-table-column>
+                    <el-table-column label="数量" prop="amount" width="120">
+                        <template slot-scope="scope">
+                            <el-tag>{{ scope.row.amount }}</el-tag>
+                        </template>
+                    </el-table-column>
+                    <el-table-column label="小计" prop="subtotal" width="150">
+                        <template slot-scope="scope">
+                            <span style="color: #e93854; font-weight: bold;">¥{{ scope.row.subtotal }}</span>
+                        </template>
+                    </el-table-column>
+                </el-table>
+
+                <div class="summary-box">
+                    <el-tag size="medium" style="margin-right: 20px;" type="info">
+                        共 {{ totalAmount }} 件商品
+                    </el-tag>
+                    <span class="total-price">合计：¥{{ totalPrice }}</span>
+                    <el-button @click="checkout" size="large" type="danger">
+                        <i class="el-icon-shopping-bag-1"></i> 去结算
+                    </el-button>
+                </div>
+            </div>
+        </el-card>
+    </div>
+</div>
+
+<!-- Vue 2 -->
+<script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.js"></script>
+<!-- Element UI -->
+<script src="https://unpkg.com/element-ui/lib/index.js"></script>
+
+<script>
+    new Vue({
+        el: '#app',
+        data() {
+            return {
+                cartItems: [],
+                loading: true
+            }
+        },
+        computed: {
+            // 总数量
+            totalAmount() {
+                return this.cartItems.reduce((sum, item) => sum + item.amount, 0);
+            },
+            // 总价格
+            totalPrice() {
+                return this.cartItems.reduce((sum, item) => sum + item.subtotal, 0);
+            }
+        },
+        created() {
+            this.loadCartItems();
+        },
+        methods: {
+            // 动态获取上下文路径
+            getContextPath() {
+                return window.location.pathname.substring(0, window.location.pathname.indexOf('/cart/'));
+            },
+
+            // 加载购物车列表
+            async loadCartItems() {
+                this.loading = true;
+                try {
+                    const response = await fetch(this.getContextPath() + '/api/cart/list');
+                    const data = await response.json();
+                    if (data.code === 200) {
+                        this.cartItems = data.data;
+                    } else {
+                        this.$message.error(data.message || '加载失败');
+                    }
+                } catch (error) {
+                    this.$message.error('加载失败: ' + error.message);
+                } finally {
+                    this.loading = false;
+                }
+            },
+
+            // 结算
+            checkout() {
+                this.$alert('结算功能暂未实现，这是一个演示项目！', '提示', {
+                    confirmButtonText: '确定',
+                    type: 'info'
+                });
+            },
+
+            // 页面跳转
+            goTo(url) {
+                window.location.href = this.getContextPath() + '/' + url;
+            }
+        }
+    });
+</script>
+</body>
+</html>

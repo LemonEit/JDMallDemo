@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>京东商城 - MyBatis Demo</title>
+    <!-- Element UI CSS -->
+    <link href="https://unpkg.com/element-ui/lib/theme-chalk/index.css" rel="stylesheet">
+
+</head>
+<body>
+<div id="app">
+    <div class="header">
+        <h1>京东商城 Demo</h1>
+        <p>基于 MyBatis + Vue + Element UI 的商品管理系统</p>
+    </div>
+
+    <div class="container">
+        <div class="welcome-section">
+            <h2>欢迎使用京东商城</h2>
+            <p>这是一个基于 MyBatis 的学习项目，展示商品管理和购物车功能</p>
+
+            <div class="nav-cards">
+                <el-card class="nav-card" shadow="hover">
+                    <div class="nav-card-icon">🛍️</div>
+                    <h3>商品管理</h3>
+                    <p>查看、添加和管理商品信息</p>
+                    <el-button @click="goTo('product/list.html')" style="margin-top: 20px" type="success">
+                        进入商品管理
+                    </el-button>
+                </el-card>
+
+                <el-card class="nav-card" shadow="hover">
+                    <div class="nav-card-icon">🛒</div>
+                    <h3>购物车</h3>
+                    <p>查看购物车中的商品</p>
+                    <el-button @click="goTo('cart/list.html')" style="margin-top: 20px" type="primary">
+                        查看购物车
+                    </el-button>
+                </el-card>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2024 京东商城 Demo - 学习项目</p>
+    </div>
+</div>
+
+<!-- Vue 2 -->
+<script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.js"></script>
+<!-- Element UI -->
+<script src="https://unpkg.com/element-ui/lib/index.js"></script>
+
+<script>
+    new Vue({
+        el: '#app',
+        data() {
+            return {
+                // 获取当前页面的基础路径作为上下文路径
+                contextPath: window.location.pathname.endsWith('/')
+                    ? window.location.pathname.slice(0, -1)
+                    : window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/'))
+            }
+        },
+        methods: {
+            goTo(url) {
+                // 拼接上下文路径
+                window.location.href = this.contextPath + '/' + url;
+            }
+        }
+    });
+</script>
+</body>
+</html>
