@@ -1,23 +1,26 @@
 # MyBatis 京东商城项目
 
+> **[English Version](README_EN.md)**
+
 基于 MyBatis 框架开发的京东商城 Web 应用程序，采用三层架构设计，实现了商品管理和购物车功能。
 
 ## 项目概述
 
-这是一个使用 MyBatis 持久层框架开发的 Java Web 应用，模拟京东商城的购物流程。项目采用标准的三层架构（Servlet-Service-DAO），前端使用 Vue 2 + Element UI 实现现代化的用户界面，后端通过 Servlet 提供 RESTful API 接口。
+这是一个使用 MyBatis 持久层框架开发的 Java Web 应用，模拟京东商城的购物流程。项目采用标准的三层架构（Servlet-Service-DAO），前端使用 Vue 2 + Element UI 实现现代化的用户界面，后端通过 Servlet 提供 RESTful API 接口。项目已部署为 WAR 包形式运行在 Tomcat 服务器上。
 
 ## 技术栈
 
 ### 后端
 - **Java**: JDK 17
-- **Web容器**: Apache Tomcat 9.0
+- **Web容器**: Apache Tomcat 9.0.118
 - **Servlet API**: 4.0.1
 - **持久层框架**: MyBatis 3.5.2
 - **数据库**: MySQL 8.0
+- **数据库驱动**: MySQL Connector/J 8.0.33
 - **连接池**: HikariCP 4.0.3
 - **JSON处理**: Jackson 2.15.2
-- **日志**: Log4j 1.2.17
-- **其他**: Lombok, PageHelper
+- **日志**: Log4j 1.2.17, SLF4J 2.0.0-alpha1
+- **其他**: Lombok 1.18.20, PageHelper 5.2.0, JUnit 4.12
 
 ### 前端
 - **Vue.js**: 2.7.16 (CDN引入)
@@ -65,13 +68,13 @@ day01/
 │   │   │   ├── db.properties
 │   │   │   └── log4j.properties
 │   │   └── webapp/                  # Web资源目录
-│   │       ├── index.html           # 首页
+│   │       ├── index.html           # 首页（Vue + Element UI）
 │   │       ├── product/             # 商品页面
-│   │       │   ├── list.html        # 商品列表
-│   │       │   ├── detail.html      # 商品详情
-│   │       │   └── add.html         # 添加商品
+│   │       │   ├── list.html        # 商品列表页
+│   │       │   ├── detail.html      # 商品详情页
+│   │       │   └── add.html         # 添加商品页
 │   │       ├── cart/                # 购物车页面
-│   │       │   └── list.html        # 购物车列表
+│   │       │   └── list.html        # 购物车列表页
 │   │       └── WEB-INF/
 │   │           └── web.xml          # Web配置文件
 │   └── test/
@@ -125,9 +128,9 @@ day01/
 
 ## 运行环境要求
 
-- JDK 17 或更高版本
+- JDK 17.0.12 或更高版本
 - MySQL 8.0 数据库
-- Apache Tomcat 9.0 或更高版本
+- Apache Tomcat 9.0.118 或更高版本
 - Maven 3.6 或更高版本
 - IntelliJ IDEA（推荐）
 
@@ -180,19 +183,25 @@ jdbc.password=your_password
 在 IntelliJ IDEA 中：
 1. Run → Edit Configurations
 2. 点击 + 号 → Tomcat Server → Local
-3. 配置 Tomcat 安装目录
+3. 配置 Tomcat 安装目录（推荐 9.0.118）
 4. 在 Deployment 选项卡添加 `day01:war exploded`
 5. 设置 Application context 为 `/day01`
+6. 设置 HTTP 端口为 8080
 
 ### 4. 编译并运行
 
 **方式一：IDEA 运行**
 - 点击运行按钮启动 Tomcat
+- 浏览器自动打开 `http://localhost:8080/day01/`
 
 **方式二：Maven 命令行**
 ```bash
+# 编译打包
 mvn clean package
+
 # 将 target/day01.war 部署到 Tomcat 的 webapps 目录
+# 或使用 Maven 插件运行
+mvn tomcat7:run
 ```
 
 ## 使用说明
@@ -201,13 +210,13 @@ mvn clean package
 
 ### 访问地址
 
-| 页面 | URL |
-|------|-----|
-| 首页 | `http://localhost:8080/day01/` |
-| 商品列表 | `http://localhost:8080/day01/product/list.html` |
-| 商品详情 | `http://localhost:8080/day01/product/detail.html?id=1` |
-| 添加商品 | `http://localhost:8080/day01/product/add.html` |
-| 购物车 | `http://localhost:8080/day01/cart/list.html` |
+| 页面 | URL | 说明 |
+|------|-----|------|
+| 首页 | `http://localhost:8080/day01/` | 导航入口页面 |
+| 商品列表 | `http://localhost:8080/day01/product/list.html` | 查看所有商品 |
+| 商品详情 | `http://localhost:8080/day01/product/detail.html?id=1` | 查看商品详情 |
+| 添加商品 | `http://localhost:8080/day01/product/add.html` | 添加新商品表单 |
+| 购物车 | `http://localhost:8080/day01/cart/list.html` | 查看购物车 |
 
 ### 操作流程
 
@@ -268,6 +277,12 @@ mvn clean package
 ### 5. 运行时异常
 检查数据库表是否已创建，表结构是否与实体类匹配。
 
+### 6. 前端页面空白
+检查浏览器控制台是否有JavaScript错误，确认Vue和Element UI CDN资源加载正常。
+
+### 7. 添加商品失败
+确认所有必填字段（name, price）已填写，价格格式正确。
+
 ## 扩展功能
 
 可以考虑添加以下功能：
@@ -275,8 +290,10 @@ mvn clean package
 - 用户登录注册
 - 订单管理
 - 支付功能
-- 商品搜索
-- 分页显示
+- 商品搜索和筛选
+- 分页显示（已集成PageHelper）
+- 商品图片上传
+- 购物车商品数量修改和删除
 
 ## 许可证
 
