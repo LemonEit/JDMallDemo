@@ -12,7 +12,13 @@ new Vue({
     methods: {
         // 动态获取上下文路径
         getContextPath() {
-            return window.location.pathname.substring(0, window.location.pathname.indexOf('/product/'));
+            const path = window.location.pathname;
+            // 查找 /product/ 的位置
+            const idx = path.indexOf('/product/');
+            if (idx > 0) {
+                return path.substring(0, idx);
+            }
+            return '';
         },
 
         // 加载商品列表

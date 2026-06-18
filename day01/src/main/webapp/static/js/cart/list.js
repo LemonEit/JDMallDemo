@@ -22,7 +22,12 @@ new Vue({
     methods: {
         // 动态获取上下文路径
         getContextPath() {
-            return window.location.pathname.substring(0, window.location.pathname.indexOf('/cart/'));
+            const path = window.location.pathname;
+            const idx = path.indexOf('/cart/');
+            if (idx > 0) {
+                return path.substring(0, idx);
+            }
+            return '';
         },
 
         // 加载购物车列表
