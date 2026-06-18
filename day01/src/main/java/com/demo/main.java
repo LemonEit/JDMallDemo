@@ -2,6 +2,8 @@ package com.demo;
 
 import com.demo.controller.CartController;
 import com.demo.controller.ProductController;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
 
 import java.util.Scanner;
 
@@ -10,9 +12,16 @@ import java.util.Scanner;
  * 提供商品管理和购物车功能的控制台交互界面
  */
 public class main {
-    static ProductController productController = new ProductController();
-    static CartController cartController = new CartController();
+    static ProductController productController;
+    static CartController cartController;
     static Scanner scr = new Scanner(System.in);
+
+    static {
+        // 初始化Spring容器
+        ApplicationContext context = new ClassPathXmlApplicationContext("spring.xml");
+        productController = context.getBean(ProductController.class);
+        cartController = context.getBean(CartController.class);
+    }
 
     /**
      * 程序入口，显示主菜单并处理用户选择
@@ -26,7 +35,7 @@ public class main {
             shouMenu();
             int choice = scr.nextInt();
             switch (choice) {
-                case 1:
+                case 1 -> {
                     System.out.println("请输入商品名称：");
                     String name = scr.next();
                     System.out.println("请输入商品价格：");
@@ -38,28 +47,22 @@ public class main {
                     System.out.println("请输入商品库存：");
                     int stock = scr.nextInt();
                     productController.addProduct(name, price, color, size, stock);
-                    break;
-                case 2:
-                    productController.showAllProducts();
-                    break;
-                case 3:
+                }
+                case 2 -> productController.showAllProducts();
+                case 3 -> {
                     System.out.println("请输入商品编号：");
                     int id = scr.nextInt();
                     productController.findProductById(id);
-                    break;
-                case 4:
+                }
+                case 4 -> {
                     System.out.println("请输入商品编号：");
                     int productId = scr.nextInt();
                     System.out.println("请输入商品数量：");
                     int quantity = scr.nextInt();
                     cartController.addToCart(productId, quantity);
-                    break;
-                case 5:
-                    cartController.showCarts();
-                    break;
-                case 6:
-                    System.exit(0);
-                    break;
+                }
+                case 5 -> cartController.showCarts();
+                case 6 -> System.exit(0);
             }
         }
 

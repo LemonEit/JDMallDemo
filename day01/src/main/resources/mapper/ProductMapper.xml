@@ -4,35 +4,5 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <mapper namespace="com.demo.mapper.ProductMapper">
-    <!--Sql片段-->
-
-    <sql id="all">
-        id,
-        name,
-        price,
-        color,
-        size,
-        stock
-    </sql>
-
-
-    <!-- 查询所有商品 -->
-    <select id="selectAll" resultType="com.demo.domain.Product" parameterType="com.demo.domain.Product">
-        select *
-        from product
-    </select>
-
-    <!-- 根据id查询商品 -->
-    <select id="selectById" resultType="com.demo.domain.Product">
-        select
-        <include refid="all">
-        </include>
-        from product where id = #{id}
-    </select>
-
-    <!-- 添加商品 -->
-    <insert id="addProduct" parameterType="com.demo.domain.Product" useGeneratedKeys="true" keyProperty="id"
-            keyColumn="id">
-        insert into product (name, price, color, size, stock) values (#{name}, #{price}, #{color}, #{size}, #{stock})
-    </insert>
+    <!-- 已使用注解方式定义，XML中无需重复定义 -->
 </mapper>

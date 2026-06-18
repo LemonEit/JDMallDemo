@@ -2,8 +2,9 @@ package com.demo.dao.impl;
 
 import com.demo.dao.ProductDao;
 import com.demo.domain.Product;
-import com.demo.utils.SqlSessionUtil;
-import org.apache.ibatis.session.SqlSession;
+import com.demo.mapper.ProductMapper;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
@@ -11,40 +12,24 @@ import java.util.List;
  * 商品数据访问对象实现类
  * 实现商品的数据库操作方法
  */
+@Repository
 public class ProductDaoImpl implements ProductDao {
-    
+
+    @Autowired
+    private ProductMapper productMapper;
+
     @Override
     public List<Product> selectAll() {
-        SqlSession sqlSession = SqlSessionUtil.getSqlSession();
-        try {
-            return sqlSession.selectList("com.demo.mapper.ProductMapper.selectAll");
-        } finally {
-            sqlSession.close();
-        }
+        return productMapper.selectAll();
     }
-    
+
     @Override
     public Product selectById(int id) {
-        SqlSession sqlSession = SqlSessionUtil.getSqlSession();
-        try {
-            return sqlSession.selectOne("com.demo.mapper.ProductMapper.selectById", id);
-        } finally {
-            sqlSession.close();
-        }
+        return productMapper.selectById(id);
     }
     
     @Override
     public int addProduct(Product product) {
-        SqlSession sqlSession = SqlSessionUtil.getSqlSession();
-        try {
-            int result = sqlSession.insert("com.demo.mapper.ProductMapper.addProduct", product);
-            sqlSession.commit();
-            return result;
-        } catch (Exception e) {
-            sqlSession.rollback();
-            throw e;
-        } finally {
-            sqlSession.close();
-        }
+        return productMapper.addProduct(product);
     }
 }

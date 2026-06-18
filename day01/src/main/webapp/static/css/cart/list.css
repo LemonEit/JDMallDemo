@@ -1,0 +1,55 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+    background-color: #f5f5f5;
+}
+
+.header {
+    background-color: #e93854;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h1 {
+    font-size: 24px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.summary-box {
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.total-price {
+    font-size: 24px;
+    color: #e93854;
+    font-weight: bold;
+    margin-right: 20px;
+}
+
+.header .el-button {
+    color: white !important;
+    border-color: white !important;
+    background: transparent !important;
+}
+
+.header .el-button:hover {
+    color: #e93854 !important;
+    background-color: white !important;
+    border-color: white !important;
+}

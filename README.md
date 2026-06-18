@@ -6,20 +6,21 @@
 
 ## 项目概述
 
-这是一个使用 MyBatis 持久层框架开发的 Java Web 应用，模拟京东商城的购物流程。项目采用标准的三层架构（Servlet-Service-DAO），前端使用 Vue 2 + Element UI 实现现代化的用户界面，后端通过 Servlet 提供 RESTful API 接口。项目已部署为 WAR 包形式运行在 Tomcat 服务器上。
+这是一个使用 MyBatis 持久层框架开发的 Java Web 应用，模拟京东商城的购物流程。项目采用标准的三层架构（Controller-DAO-Mapper），前端使用 Vue 2 + Element UI 实现现代化的用户界面，后端通过 Spring MVC 提供 RESTful API 接口。项目已部署为 WAR 包形式运行在 Tomcat 服务器上，同时支持控制台模式进行学习。
 
 ## 技术栈
 
 ### 后端
 - **Java**: JDK 17
 - **Web容器**: Apache Tomcat 9.0.118
-- **Servlet API**: 4.0.1
-- **持久层框架**: MyBatis 3.5.2
+- **Spring框架**: Spring 5.3.23 (Spring MVC, Spring JDBC, Spring AOP)
+- **持久层框架**: MyBatis 3.5.13
+- **Spring与MyBatis整合**: mybatis-spring 2.0.4
 - **数据库**: MySQL 8.0
 - **数据库驱动**: MySQL Connector/J 8.0.33
 - **连接池**: HikariCP 4.0.3
 - **JSON处理**: Jackson 2.15.2
-- **日志**: Log4j 1.2.17, SLF4J 2.0.0-alpha1
+- **日志**: Log4j 2.13.3, SLF4J 2.0.0-alpha1
 - **其他**: Lombok 1.18.20, PageHelper 5.2.0, JUnit 4.12
 
 ### 前端
@@ -34,18 +35,9 @@ day01/
 ├── src/
 │   ├── main/
 │   │   ├── java/com/demo/
-│   │   │   ├── servlet/             # Web层（Servlet控制器）
-│   │   │   │   ├── ProductServlet.java      # 商品API接口
-│   │   │   │   └── CartServlet.java         # 购物车API接口
-│   │   │   ├── controller/          # 原控制台控制器（保留）
-│   │   │   │   ├── ProductController.java
-│   │   │   │   └── CartController.java
-│   │   │   ├── service/             # 业务逻辑层（Service层）
-│   │   │   │   ├── ProductService.java       # 商品服务接口
-│   │   │   │   ├── CartService.java          # 购物车服务接口
-│   │   │   │   └── impl/
-│   │   │   │       ├── ProductServiceImpl.java
-│   │   │   │       └── CartServiceImpl.java
+│   │   │   ├── controller/          # Web层（Spring MVC控制器）
+│   │   │   │   ├── ProductController.java      # 商品API接口
+│   │   │   │   └── CartController.java         # 购物车API接口
 │   │   │   ├── dao/                 # 数据访问层（DAO层）
 │   │   │   │   ├── ProductDao.java
 │   │   │   │   ├── CartItemDao.java
@@ -58,15 +50,14 @@ day01/
 │   │   │   ├── mapper/              # MyBatis映射接口
 │   │   │   │   ├── ProductMapper.java
 │   │   │   │   └── Cart_itemMapper.java
-│   │   │   └── utils/
-│   │   │       └── SqlSessionUtil.java
+│   │   │   └── main.java           # 控制台主程序
 │   │   ├── resources/
 │   │   │   ├── mapper/
 │   │   │   │   ├── ProductMapper.xml
 │   │   │   │   └── Cart_itemMapper.xml
-│   │   │   ├── mybatis.xml
-│   │   │   ├── db.properties
-│   │   │   └── log4j.properties
+│   │   │   ├── spring.xml           # Spring配置文件
+│   │   │   ├── spring-mvc.xml       # Spring MVC配置文件
+│   │   │   └── db.properties        # 数据库配置文件
 │   │   └── webapp/                  # Web资源目录
 │   │       ├── index.html           # 首页（Vue + Element UI）
 │   │       ├── product/             # 商品页面
@@ -190,11 +181,15 @@ jdbc.password=your_password
 
 ### 4. 编译并运行
 
-**方式一：IDEA 运行**
+**方式一：控制台运行（推荐学习）**
+- 运行 `com.demo.main` 类的 `main` 方法
+- 通过控制台菜单进行商品管理和购物车操作
+
+**方式二：IDEA 运行 Web 应用**
 - 点击运行按钮启动 Tomcat
 - 浏览器自动打开 `http://localhost:8080/day01/`
 
-**方式二：Maven 命令行**
+**方式三：Maven 命令行**
 ```bash
 # 编译打包
 mvn clean package
@@ -227,21 +222,22 @@ mvn tomcat7:run
 
 ## 三层架构说明
 
-### Servlet层（Web层）
-- 接收HTTP请求
-- 调用Service层处理业务逻辑
+### Controller层（Web层）
+- 使用Spring MVC注解处理HTTP请求
+- 接收前端请求参数
+- 调用DAO层处理业务逻辑
 - 返回JSON格式响应
-
-### Service层（业务逻辑层）
-- 实现核心业务逻辑
-- 数据验证和业务规则处理
-- 调用DAO层进行数据操作
 
 ### DAO层（数据访问层）
 - 封装数据库操作
 - 使用MyBatis进行ORM映射
 - 提供数据持久化服务
-- SqlSession生命周期管理
+- 通过Spring管理SqlSession生命周期
+
+### 持久层（MyBatis）
+- 使用Mapper接口和XML映射文件
+- 实现数据库操作的SQL映射
+- 支持动态SQL和结果映射
 
 ## 开发规范
 

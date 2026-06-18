@@ -1,6 +1,9 @@
 package com.demo.mapper;
 
 import com.demo.domain.Product;
+import org.apache.ibatis.annotations.Insert;
+import org.apache.ibatis.annotations.Options;
+import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
 
@@ -14,7 +17,8 @@ public interface ProductMapper {
      *
      * @return 商品列表
      */
-    public List<Product> selectAll();
+    @Select("select * from product")
+    List<Product> selectAll();
 
     /**
      * 根据id查询商品
@@ -22,7 +26,8 @@ public interface ProductMapper {
      * @param id 商品编号
      * @return 商品对象
      */
-    public Product selectById(int id);
+    @Select("select * from product where id = #{id}")
+    Product selectById(int id);
 
     /**
      * 添加商品
@@ -30,5 +35,7 @@ public interface ProductMapper {
      * @param product 商品对象
      * @return 影响行数
      */
-    public int addProduct(Product product);
+    @Insert("insert into product(name,price,color,size,stock) values(#{name},#{price},#{color},#{size},#{stock})")
+    @Options(useGeneratedKeys = true, keyProperty = "id")
+    int addProduct(Product product);
 }

@@ -6,20 +6,21 @@ A JD Mall web application developed based on the MyBatis framework, using a thre
 
 ## Project Overview
 
-This is a Java Web application developed using the MyBatis persistence layer framework, simulating the shopping process of JD Mall. The project adopts a standard three-layer architecture (Servlet-Service-DAO), with the front end using Vue 2 + Element UI to implement a modern user interface, and the back end providing RESTful API interfaces through Servlet. The project has been deployed as a WAR package running on the Tomcat server.
+This is a Java Web application developed using the MyBatis persistence layer framework, simulating the shopping process of JD Mall. The project adopts a standard three-layer architecture (Controller-DAO-Mapper), with the front end using Vue 2 + Element UI to implement a modern user interface, and the back end providing RESTful API interfaces through Spring MVC. The project has been deployed as a WAR package running on the Tomcat server, and also supports console mode for learning purposes.
 
 ## Tech Stack
 
 ### Backend
 - **Java**: JDK 17
 - **Web Container**: Apache Tomcat 9.0.118
-- **Servlet API**: 4.0.1
-- **Persistence Framework**: MyBatis 3.5.2
+- **Spring Framework**: Spring 5.3.23 (Spring MVC, Spring JDBC, Spring AOP)
+- **Persistence Framework**: MyBatis 3.5.13
+- **Spring and MyBatis Integration**: mybatis-spring 2.0.4
 - **Database**: MySQL 8.0
 - **Database Driver**: MySQL Connector/J 8.0.33
 - **Connection Pool**: HikariCP 4.0.3
 - **JSON Processing**: Jackson 2.15.2
-- **Logging**: Log4j 1.2.17, SLF4J 2.0.0-alpha1
+- **Logging**: Log4j 2.13.3, SLF4J 2.0.0-alpha1
 - **Others**: Lombok 1.18.20, PageHelper 5.2.0, JUnit 4.12
 
 ### Frontend
@@ -34,18 +35,9 @@ day01/
 ├── src/
 │   ├── main/
 │   │   ├── java/com/demo/
-│   │   │   ├── servlet/             # Web Layer (Servlet Controllers)
-│   │   │   │   ├── ProductServlet.java      # Product API Interface
-│   │   │   │   └── CartServlet.java         # Cart API Interface
-│   │   │   ├── controller/          # Original Console Controllers (Reserved)
-│   │   │   │   ├── ProductController.java
-│   │   │   │   └── CartController.java
-│   │   │   ├── service/             # Business Logic Layer (Service Layer)
-│   │   │   │   ├── ProductService.java       # Product Service Interface
-│   │   │   │   ├── CartService.java          # Cart Service Interface
-│   │   │   │   └── impl/
-│   │   │   │       ├── ProductServiceImpl.java
-│   │   │   │       └── CartServiceImpl.java
+│   │   │   ├── controller/          # Web Layer (Spring MVC Controllers)
+│   │   │   │   ├── ProductController.java      # Product API Interface
+│   │   │   │   └── CartController.java         # Cart API Interface
 │   │   │   ├── dao/                 # Data Access Layer (DAO Layer)
 │   │   │   │   ├── ProductDao.java
 │   │   │   │   ├── CartItemDao.java
@@ -58,15 +50,14 @@ day01/
 │   │   │   ├── mapper/              # MyBatis Mapping Interfaces
 │   │   │   │   ├── ProductMapper.java
 │   │   │   │   └── Cart_itemMapper.java
-│   │   │   └── utils/
-│   │   │       └── SqlSessionUtil.java
+│   │   │   └── main.java           # Console Main Program
 │   │   ├── resources/
 │   │   │   ├── mapper/
 │   │   │   │   ├── ProductMapper.xml
 │   │   │   │   └── Cart_itemMapper.xml
-│   │   │   ├── mybatis.xml
-│   │   │   ├── db.properties
-│   │   │   └── log4j.properties
+│   │   │   ├── spring.xml           # Spring Configuration File
+│   │   │   ├── spring-mvc.xml       # Spring MVC Configuration File
+│   │   │   └── db.properties        # Database Configuration File
 │   │   └── webapp/                  # Web Resources Directory
 │   │       ├── index.html           # Homepage (Vue + Element UI)
 │   │       ├── product/             # Product Pages
@@ -195,11 +186,15 @@ In IntelliJ IDEA:
 
 ### 4. Compile and Run
 
-**Method 1: Run in IDEA**
+**Method 1: Console Run (Recommended for Learning)**
+- Run the `main` method of `com.demo.main` class
+- Use console menu for product management and shopping cart operations
+
+**Method 2: Run Web Application in IDEA**
 - Click the run button to start Tomcat
 - Browser automatically opens `http://localhost:8080/day01/`
 
-**Method 2: Maven Command Line**
+**Method 3: Maven Command Line**
 ```bash
 # Compile and package
 mvn clean package
@@ -232,21 +227,22 @@ After starting Tomcat, visit the following addresses:
 
 ## Three-Layer Architecture
 
-### Servlet Layer (Web Layer)
-- Receive HTTP requests
-- Call Service layer to process business logic
+### Controller Layer (Web Layer)
+- Use Spring MVC annotations to handle HTTP requests
+- Receive frontend request parameters
+- Call DAO layer to process business logic
 - Return JSON format responses
-
-### Service Layer (Business Logic Layer)
-- Implement core business logic
-- Data validation and business rule processing
-- Call DAO layer for data operations
 
 ### DAO Layer (Data Access Layer)
 - Encapsulate database operations
 - Use MyBatis for ORM mapping
 - Provide data persistence services
-- SqlSession lifecycle management
+- Manage SqlSession lifecycle through Spring
+
+### Persistence Layer (MyBatis)
+- Use Mapper interfaces and XML mapping files
+- Implement SQL mapping for database operations
+- Support dynamic SQL and result mapping
 
 ## Development Standards
 

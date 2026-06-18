@@ -9,7 +9,7 @@
 
     <!-- 根据商品编号查询购物车商品 -->
     <select id="selectByProductId" resultType="com.demo.domain.Cart_item">
-        SELECT * FROM cart_item WHERE id = #{id}
+        SELECT * FROM cart_item WHERE id = #{product_id}
     </select>
 
     <!-- 更新购物车商品数量和小计 -->

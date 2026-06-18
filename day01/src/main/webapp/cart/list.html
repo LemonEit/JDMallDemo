@@ -5,64 +5,9 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <title>购物车 - 京东商城</title>
     <!-- Element UI CSS -->
-    <link href="https://unpkg.com/element-ui/lib/theme-chalk/index.css" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
-            background-color: #f5f5f5;
-        }
-
-        .header {
-            background-color: #e93854;
-            color: white;
-            padding: 15px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .header h1 {
-            font-size: 24px;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        .summary-box {
-            margin-top: 20px;
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-        }
-
-        .total-price {
-            font-size: 24px;
-            color: #e93854;
-            font-weight: bold;
-            margin-right: 20px;
-        }
-
-        .header .el-button {
-            color: white !important;
-            border-color: white !important;
-            background: transparent !important;
-        }
-
-        .header .el-button:hover {
-            color: #e93854 !important;
-            background-color: white !important;
-            border-color: white !important;
-        }
-    </style>
+    <link href="../static/lib/element-ui/theme-chalk/index.css" rel="stylesheet">
+    <!-- 自定义CSS -->
+    <link href="../static/css/cart/list.css" rel="stylesheet">
 </head>
 <body>
 <div id="app">
@@ -124,70 +69,10 @@
 </div>
 
 <!-- Vue 2 -->
-<script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.js"></script>
+<script src="../static/lib/vue/vue.js"></script>
 <!-- Element UI -->
-<script src="https://unpkg.com/element-ui/lib/index.js"></script>
+<script src="../static/lib/element-ui/index.js"></script>
 
-<script>
-    new Vue({
-        el: '#app',
-        data() {
-            return {
-                cartItems: [],
-                loading: true
-            }
-        },
-        computed: {
-            // 总数量
-            totalAmount() {
-                return this.cartItems.reduce((sum, item) => sum + item.amount, 0);
-            },
-            // 总价格
-            totalPrice() {
-                return this.cartItems.reduce((sum, item) => sum + item.subtotal, 0);
-            }
-        },
-        created() {
-            this.loadCartItems();
-        },
-        methods: {
-            // 动态获取上下文路径
-            getContextPath() {
-                return window.location.pathname.substring(0, window.location.pathname.indexOf('/cart/'));
-            },
-
-            // 加载购物车列表
-            async loadCartItems() {
-                this.loading = true;
-                try {
-                    const response = await fetch(this.getContextPath() + '/api/cart/list');
-                    const data = await response.json();
-                    if (data.code === 200) {
-                        this.cartItems = data.data;
-                    } else {
-                        this.$message.error(data.message || '加载失败');
-                    }
-                } catch (error) {
-                    this.$message.error('加载失败: ' + error.message);
-                } finally {
-                    this.loading = false;
-                }
-            },
-
-            // 结算
-            checkout() {
-                this.$alert('结算功能暂未实现，这是一个演示项目！', '提示', {
-                    confirmButtonText: '确定',
-                    type: 'info'
-                });
-            },
-
-            // 页面跳转
-            goTo(url) {
-                window.location.href = this.getContextPath() + '/' + url;
-            }
-        }
-    });
-</script>
+<script src="../static/js/cart/list.js"></script>
 </body>
 </html>
