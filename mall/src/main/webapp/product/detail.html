@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>商品详情 - 京东商城</title>
+    <!-- Element UI CSS -->
+    <link href="../static/lib/element-ui/theme-chalk/index.css" rel="stylesheet">
+    <!-- 自定义CSS -->
+    <link href="../static/css/product/detail.css" rel="stylesheet">
+</head>
+<body>
+<div id="app">
+    <div class="header">
+        <h1>商品详情</h1>
+        <div>
+            <el-button @click="goTo('product/list.html')">返回列表</el-button>
+            <el-button @click="goTo('cart/list.html')">购物车</el-button>
+        </div>
+    </div>
+
+    <div class="container">
+        <el-card v-loading="loading">
+            <div slot="header">
+                <span style="font-size: 20px; font-weight: bold;">{{ product.name }}</span>
+            </div>
+
+            <el-descriptions :column="1" border>
+                <el-descriptions-item label="商品编号">{{ product.id }}</el-descriptions-item>
+                <el-descriptions-item label="商品价格">
+                    <span class="price">¥{{ product.price }}</span>
+                </el-descriptions-item>
+                <el-descriptions-item label="颜色">{{ product.color }}</el-descriptions-item>
+                <el-descriptions-item label="尺码">{{ product.size }}</el-descriptions-item>
+                <el-descriptions-item label="库存">
+                    <el-tag :type="product.stock > 0 ? 'success' : 'danger'">
+                        {{ product.stock }} 件
+                    </el-tag>
+                </el-descriptions-item>
+            </el-descriptions>
+
+            <div class="actions">
+                <el-input-number :max="product.stock || 99" :min="1" v-model="quantity"></el-input-number>
+                <el-button :disabled="product.stock <= 0" @click="addToCart" size="large" type="danger">
+                    <i class="el-icon-shopping-cart-2"></i> 加入购物车
+                </el-button>
+                <el-button @click="goTo('product/list.html')" size="large">返回列表</el-button>
+            </div>
+        </el-card>
+    </div>
+</div>
+
+<!-- Vue 2 -->
+<script src="../static/lib/vue/vue.js"></script>
+<!-- Element UI -->
+<script src="../static/lib/element-ui/index.js"></script>
+
+<script src="../static/js/product/detail.js"></script>
+</body>
+</html>
