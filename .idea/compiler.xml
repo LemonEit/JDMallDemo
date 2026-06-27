@@ -7,11 +7,11 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
-        <module name="day01" />
+        <module name="mall" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
-      <module name="day01" target="17" />
+      <module name="mall" target="17" />
       <module name="untitled" target="17" />
       <module name="untitled1" target="17" />
     </bytecodeTargetLevel>
