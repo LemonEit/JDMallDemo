@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>购物车 - 京东商城</title>
+    <!-- Element UI CSS -->
+    <link href="../static/lib/element-ui/theme-chalk/index.css" rel="stylesheet">
+    <!-- 自定义CSS -->
+    <link href="../static/css/cart/list.css" rel="stylesheet">
+</head>
+<body>
+<div id="app">
+    <div class="header">
+        <h1>我的购物车</h1>
+        <div>
+            <el-button @click="goTo('product/list.html')">继续购物</el-button>
+            <el-button @click="goTo('index.html')">返回首页</el-button>
+        </div>
+    </div>
+
+    <div class="container">
+        <el-card v-loading="loading">
+            <div slot="header">
+                <span style="font-size: 18px; font-weight: bold;">购物车商品</span>
+            </div>
+
+            <div v-if="cartItems.length === 0 && !loading">
+                <el-empty description="购物车是空的">
+                    <el-button @click="goTo('product/list.html')" type="primary">
+                        去购物
+                    </el-button>
+                </el-empty>
+            </div>
+
+            <div v-else>
+                <el-table :data="cartItems" stripe style="width: 100%">
+                    <el-table-column label="商品编号" prop="id" width="120"></el-table-column>
+                    <el-table-column label="商品名称" prop="name" width="200"></el-table-column>
+                    <el-table-column label="单价" prop="price" width="150">
+                        <template slot-scope="scope">
+                            <span style="color: #e93854;">¥{{ scope.row.price }}</span>
+                        </template>
+                    </el-table-column>
+                    <el-table-column label="数量" prop="amount" width="120">
+                        <template slot-scope="scope">
+                            <el-tag>{{ scope.row.amount }}</el-tag>
+                        </template>
+                    </el-table-column>
+                    <el-table-column label="小计" prop="subtotal" width="150">
+                        <template slot-scope="scope">
+                            <span style="color: #e93854; font-weight: bold;">¥{{ scope.row.subtotal }}</span>
+                        </template>
+                    </el-table-column>
+                </el-table>
+
+                <div class="summary-box">
+                    <el-tag size="medium" style="margin-right: 20px;" type="info">
+                        共 {{ totalAmount }} 件商品
+                    </el-tag>
+                    <span class="total-price">合计：¥{{ totalPrice }}</span>
+                    <el-button @click="checkout" size="large" type="danger">
+                        <i class="el-icon-shopping-bag-1"></i> 去结算
+                    </el-button>
+                </div>
+            </div>
+        </el-card>
+    </div>
+</div>
+
+<!-- Vue 2 -->
+<script src="../static/lib/vue/vue.js"></script>
+<!-- Element UI -->
+<script src="../static/lib/element-ui/index.js"></script>
+
+<script src="../static/js/cart/list.js"></script>
+</body>
+</html>

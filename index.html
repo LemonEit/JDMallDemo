@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>京东商城 - MyBatis Demo</title>
+</head>
+<body>
+<div id="app">
+    <div class="header">
+        <h1>京东商城 Demo</h1>
+        <p>前端基于Vue + Element UI 的商品管理系统</p>
+        <p>后端基于MyBatis+Spring+SpringMVC的购物车功能</p>
+
+    </div>
+
+    <div class="container">
+        <div class="welcome-section">
+            <h2>欢迎使用京东商城</h2>
+            <p>这是一个基于 MyBatis 的学习项目，展示商品管理和购物车功能</p>
+
+            <div class="nav-cards">
+                <el-card class="nav-card" shadow="hover">
+                    <div class="nav-card-icon">🛍️</div>
+                    <h3>商品管理</h3>
+                    <p>查看、添加和管理商品信息</p>
+                    <el-button @click="goTo('product/list.html')" style="margin-top: 20px" type="success">
+                        进入商品管理
+                    </el-button>
+                </el-card>
+
+                <el-card class="nav-card" shadow="hover">
+                    <div class="nav-card-icon">🛒</div>
+                    <h3>购物车</h3>
+                    <p>查看购物车中的商品</p>
+                    <el-button @click="goTo('cart/list.html')" style="margin-top: 20px" type="primary">
+                        查看购物车
+                    </el-button>
+                </el-card>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2024 京东商城 Demo - 学习项目</p>
+    </div>
+</div>
+
+<!-- Vue 2 -->
+<script src="static/lib/vue/vue.js"></script>
+<!-- Element UI -->
+<script src="static/lib/element-ui/index.js"></script>
+<!-- Element UI CSS -->
+<link href="static/lib/element-ui/theme-chalk/index.css" rel="stylesheet">
+
+<style>
+    .header {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+        font-size: 24px;
+    }
+
+    .container {
+        width: 80%;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #f5f5f5;
+        border-radius: 5px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-cards {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        margin-bottom: 20px;
+        padding: 20px 0;
+    }
+
+    .nav-card {
+        flex: 1;
+        max-width: 300px;
+        text-align: center;
+    }
+
+    .nav-card-icon {
+        font-size: 48px;
+        margin-bottom: 15px;
+    }
+
+    .nav-card h3 {
+        margin: 10px 0;
+        color: #333;
+    }
+
+    .nav-card p {
+        color: #666;
+        margin-bottom: 15px;
+    }
+
+    .footer {
+        text-align: center;
+        margin-top: 20px;
+        color: #999;
+        font-size: 14px;
+    }
+</style>
+<script>
+    new Vue({
+        el: '#app',
+        data() {
+            return {
+                // 获取当前页面的基础路径作为上下文路径
+                contextPath: window.location.pathname.endsWith('/')
+                    ? window.location.pathname.slice(0, -1)
+                    : window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/'))
+            }
+        },
+        methods: {
+            goTo(url) {
+                // 拼接上下文路径
+                window.location.href = this.contextPath + '/' + url;
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

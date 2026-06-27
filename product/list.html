@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>商品列表 - 京东商城</title>
+    <!-- Element UI CSS -->
+    <link href="../static/lib/element-ui/theme-chalk/index.css" rel="stylesheet">
+    <!-- 自定义CSS -->
+    <link href="../static/css/product/list.css" rel="stylesheet">
+</head>
+<body>
+<div id="app">
+    <div class="header">
+        <h1>商品列表</h1>
+        <div>
+            <el-button @click="goTo('cart/list.html')">购物车</el-button>
+            <el-button @click="goTo('index.html')">返回首页</el-button>
+        </div>
+    </div>
+
+    <div class="container">
+        <el-card>
+            <div class="toolbar" slot="header">
+                <span style="font-size: 18px; font-weight: bold;">所有商品</span>
+                <el-button @click="goTo('product/add.html')" icon="el-icon-plus" type="success">
+                    添加商品
+                </el-button>
+            </div>
+
+            <el-table :data="products" stripe style="width: 100%" v-loading="loading">
+                <el-table-column label="编号" prop="id" width="80"></el-table-column>
+                <el-table-column label="商品名称" prop="name" width="180"></el-table-column>
+                <el-table-column label="价格" prop="price" width="120">
+                    <template slot-scope="scope">
+                        <span style="color: #e93854; font-weight: bold;">¥{{ scope.row.price }}</span>
+                    </template>
+                </el-table-column>
+                <el-table-column label="颜色" prop="color" width="100"></el-table-column>
+                <el-table-column label="尺码" prop="size" width="100"></el-table-column>
+                <el-table-column label="库存" prop="stock" width="100">
+                    <template slot-scope="scope">
+                        <el-tag :type="scope.row.stock > 0 ? 'success' : 'danger'">
+                            {{ scope.row.stock }}
+                        </el-tag>
+                    </template>
+                </el-table-column>
+                <el-table-column label="操作" min-width="250">
+                    <template slot-scope="scope">
+                        <el-button @click="viewDetail(scope.row.id)" size="mini" type="info">
+                            详情
+                        </el-button>
+                        <el-input-number
+                                :max="scope.row.stock"
+                                :min="1"
+                                size="mini"
+                                style="width: 120px; margin: 0 10px;"
+                                v-model="scope.row.quantity">
+                        </el-input-number>
+                        <el-button @click="addToCart(scope.row)" size="mini" type="warning">
+                            加入购物车
+                        </el-button>
+                    </template>
+                </el-table-column>
+            </el-table>
+
+            <el-empty description="暂无商品数据" v-if="products.length === 0 && !loading"></el-empty>
+        </el-card>
+    </div>
+</div>
+
+<!-- Vue 2 -->
+<script src="../static/lib/vue/vue.js"></script>
+<!-- Element UI -->
+<script src="../static/lib/element-ui/index.js"></script>
+
+<script src="../static/js/product/list.js"></script>
+</body>
+</html>
